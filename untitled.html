@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Fitness Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: #f6f8fa;
+      color: #222a36;
+      font-size: 16px;
+    }
+    main {
+      margin: 0 auto;
+      max-width: 1000px;
+      padding: 0 12px 36px 12px;
+    }
+    .hero {
+      background: linear-gradient(90deg, #e3f1ff 0%, #fafdfe 100%);
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 38px 24px 34px 24px;
+      border-radius: 18px;
+      box-shadow: 0 2px 13px rgba(110, 158, 220, 0.10);
+      margin: 32px 0 38px 0;
+      flex-wrap: wrap;
+      flex-direction: column;
+    }
+    .banner {
+      width: 100%;
+      max-height: 120px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 22px;
+      box-shadow: 0 1px 7px rgba(150, 200, 255, 0.07);
+    }
+    .hero-content {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .hero img.avatar {
+      max-width: 120px;
+      height: auto;
+      border-radius: 18px;
+      box-shadow: 0 1px 7px rgba(150, 200, 255, 0.16);
+      background: #f7f7fb;
+    }
+    .hero-text {
+      flex: 1 1 280px;
+    }
+    .hero h1 {
+      margin: 0 0 12px 0;
+      font-size: 2.1rem;
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 4px 0 0 0;
+      font-size: 1.15rem;
+    }
+    .section {
+      background: #fff;
+      border-radius: 11px;
+      box-shadow: 0 1px 8px rgba(60,60,80,0.07);
+      margin-bottom: 32px;
+      padding: 28px 22px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .section h2 {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 600;
+    }
+    .section p {
+      margin: 0 0 2px 0;
+      color: #3a4253;
+      font-size: 1.03rem;
+    }
+    label {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      display: block;
+    }
+    input[type="text"], input[type="number"] {
+      font-size: 1rem;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 5px;
+      border: 1px solid #b6bdd0;
+      margin-bottom: 11px;
+      margin-top: 2px;
+    }
+    button {
+      background: #2677c6;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 7px 18px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover {
+      background: #175393;
+    }
+    ul, ol { padding-left: 1.1em; margin: 0; }
+    .calendar-days { display: flex; flex-wrap: wrap; gap: 3px; margin: 13px 0 4px 0; }
+    .calendar-day {
+      width: 33px; height: 33px;
+      background: #f1edef;
+      border-radius: 7px;
+      font-size: 1em;
+      text-align: center;
+      line-height: 33px;
+      margin: 1px 2px;
+      cursor: pointer;
+      user-select: none;
+      border: 1px solid #d7d7d7;
+    }
+    .calendar-day.active {
+      background: #90caf9;
+      color: #15304b;
+      font-weight: 600;
+      border: 1.5px solid #1976d2;
+    }
+    .calories-total {
+      font-size: 1.07rem;
+      font-weight: bold;
+      background: #f6eed8;
+      border-radius: 5px;
+      padding: 6px 13px;
+      margin-top: 10px;
+      color: #704317;
+      display: inline-block;
+    }
+    @media (max-width: 900px) {
+      .hero-content { flex-direction: column; align-items: flex-start; gap: 15px; }
+      .hero img.avatar { align-self: center; }
+    }
+    @media (max-width: 650px) {
+      main { padding: 0 2px 18px 2px; }
+      .section { padding: 15px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>Welcome to Your Fitness Dashboard, Tomas Rodriguez Arevalo</h1>
+          <p>This is your all-in-one hub for tracking workouts, marking calendar days, and managing your calorie intake. Stay motivated and reach your goals daily!</p>
+      </div>
+    </section>
+
+    <section class="section" id="exercise-section">
+      <h2>Exercise Routine</h2>
+      <p>Write down your daily exercises! Add each move you do and build your own list of workouts. (Like keeping a friendly gym notebook!)</p>
+      <form id="exercise-form" autocomplete="off">
+        <label for="new-exercise">Add a new exercise</label>
+        <input type="text" id="new-exercise" name="new-exercise" placeholder="e.g. Jumping Jacks" maxlength="35" />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="exercise-list"></ul>
+    </section>
+
+    <section class="section" id="calendar-section">
+      <h2>Workout Calendar</h2>
+      <p>Tap a day to mark your workout days. Track your streaks and watch your progress brighten up your month—just like getting gold stars!</p>
+      <div class="calendar-days" id="calendar-days"></div>
+    </section>
+
+    <section class="section" id="calories-section">
+      <h2>Calories Counter</h2>
+      <p>Keep a simple record of meals or snacks. Add what you eat and see your daily calories right away. (Almost like doing nutrition homework— but more fun!)</p>
+      <form id="calorie-form" autocomplete="off">
+        <label for="food">Food name</label>
+        <input type="text" id="food" name="food" placeholder="e.g. Apple" maxlength="30" />
+        <label for="calories">Calories</label>
+        <input type="number" id="calories" name="calories" min="0" step="1" placeholder="e.g. 95" />
+        <button type="submit">Add</button>
+      </form>
+      <ol id="calorie-list"></ol>
+      <div class="calories-total" id="calorie-total">Total: 0 kcal</div>
+    </section>
+  </main>
+  <script>
+    // Exercise Routine
+    const exerciseForm = document.getElementById('exercise-form');
+    const exerciseInput = document.getElementById('new-exercise');
+    const exerciseList = document.getElementById('exercise-list');
+    const exercises = [];
+    exerciseForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const val = exerciseInput.value.trim();
+      if(val) {
+        exercises.push(val);
+        renderExercises();
+        exerciseInput.value = '';
+      }
+    });
+    function renderExercises() {
+      exerciseList.innerHTML = '';
+      exercises.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        exerciseList.appendChild(li);
+      });
+    }
+    // Calendar
+    const calendarDays = document.getElementById('calendar-days');
+    const workoutDays = new Set();
+    const daysInMonth = 31;
+    for(let d = 1; d <= daysInMonth; d++) {
+      const dayEl = document.createElement('div');
+      dayEl.className = 'calendar-day';
+      dayEl.textContent = d;
+      dayEl.addEventListener('click', function(){
+        if(workoutDays.has(d)) {
+          workoutDays.delete(d);
+          dayEl.classList.remove('active');
+        } else {
+          workoutDays.add(d);
+          dayEl.classList.add('active');
+        }
+      });
+      calendarDays.appendChild(dayEl);
+    }
+    // Calories Counter
+    const calorieForm = document.getElementById('calorie-form');
+    const foodInput = document.getElementById('food');
+    const caloriesInput = document.getElementById('calories');
+    const calorieList = document.getElementById('calorie-list');
+    const calorieTotal = document.getElementById('calorie-total');
+    const items = [];
+    function updateTotal() {
+      const total = items.reduce((sum, entry) => sum + entry.calories, 0);
+      calorieTotal.textContent = `Total: ${total} kcal`;
+    }
+    calorieForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const food = foodInput.value.trim();
+      const cals = parseInt(caloriesInput.value, 10);
+      if(food && !isNaN(cals) && cals >= 0) {
+        items.push({food, calories:cals});
+        renderCalories();
+        updateTotal();
+        foodInput.value = '';
+        caloriesInput.value = '';
+      }
+    });
+    function renderCalories() {
+      calorieList.innerHTML = '';
+      items.forEach((item) => {
+        const li = document.createElement('li');
+        li.textContent = `${item.food}: ${item.calories} kcal`;
+        calorieList.appendChild(li);
+      });
+    }
+    updateTotal();
+  </script>
+</body>
+</html>
